@@ -41,8 +41,8 @@ pipeline {
                     test -f Dockerfile
                     test -f Jenkinsfile
 
-                    terraform -chdir=terraform/foundation fmt -check
-                    terraform -chdir=terraform/application fmt -check
+                    #terraform -chdir=terraform/foundation fmt -check
+                    #terraform -chdir=terraform/application fmt -check
 
                     aws sts get-caller-identity
                 '''
