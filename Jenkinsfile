@@ -92,23 +92,35 @@ pipeline {
                         ''',
                         returnStdout: true
                     ).trim()
+
+                    env.ECR_REGISTRY = env.ECR_URI.split('/')[0]
                 }
 
                 sh '''
                     set -e
 
+                    echo "Logging into AWS ECR..."
+
+                    aws sts get-caller-identity
+
                     aws ecr get-login-password \
-                      --region "$AWS_REGION" |
-                      docker login \
-                      --username AWS \
-                      --password-stdin \
-                      "$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com"
+                    --region "$AWS_REGION" |
+                    docker login \
+                    --username AWS \
+                    --password-stdin \
+                    "$ECR_REGISTRY"
+
+                    echo "Building Docker image..."
 
                     docker build \
-                      --pull \
-                      -t "$ECR_URI:$IMAGE_TAG" .
+                    --pull \
+                    -t "$ECR_URI:$IMAGE_TAG" .
+
+                    echo "Pushing Docker image..."
 
                     docker push "$ECR_URI:$IMAGE_TAG"
+
+                    echo "Docker image pushed successfully."
                 '''
             }
         }
