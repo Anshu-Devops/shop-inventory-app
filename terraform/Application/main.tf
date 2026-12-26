@@ -2,7 +2,7 @@ data "terraform_remote_state" "foundation" {
   backend = "s3"
 
   config = {
-    bucket = "shop-inventory-tfstate-310792824232"
+    bucket = "shop-inventory-tfstate-239711841813"
 
     key = "shop-inventory/foundation/terraform.tfstate"
 

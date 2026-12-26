@@ -2,7 +2,7 @@ terraform {
   required_version = ">= 1.6.0"
 
   backend "s3" {
-    bucket       = "shop-inventory-tfstate-310792824232"
+    bucket       = "shop-inventory-tfstate-239711841813"
     key          = "shop-inventory/foundation/terraform.tfstate"
     region       = "us-east-1"
     encrypt      = true
