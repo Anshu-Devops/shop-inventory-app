@@ -10,7 +10,7 @@ pipeline {
 
     environment {
         AWS_REGION = 'us-east-1'
-        AWS_ACCOUNT_ID = '310792824232'
+        AWS_ACCOUNT_ID = '239711841813'
         ECR_REPOSITORY = 'ecscluster_deployemnt'
         AWS_ACCESS_KEY_ID = credentials('aws-access-key-id')
         AWS_SECRET_ACCESS_KEY = credentials('aws-secret-access-key')
