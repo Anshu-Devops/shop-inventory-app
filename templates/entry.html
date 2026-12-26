@@ -1,13 +1,148 @@
-{% extends "base.html" %}{% block content %}
-<h2 class="mb-3">New Purchase / Sale Entry</h2>
-<div class="card p-4"><form method="post" class="row g-3">
-<div class="col-md-4"><label class="form-label">Entry type *</label><select name="transaction_type" class="form-select" required><option value="PURCHASE">Purchase (stock increases)</option><option value="SALE">Sale (stock decreases)</option></select></div>
-<div class="col-md-8"><label class="form-label">Product *</label><select name="product_id" class="form-select" required><option value="">Select product</option>{% for p in products %}<option value="{{ p.id }}">{{ p.name }}{% if p.sku %} ({{ p.sku }}){% endif %}</option>{% endfor %}</select></div>
-<div class="col-md-4"><label class="form-label">Quantity *</label><input name="quantity" type="number" min="0.01" step="0.01" class="form-control" required></div>
-<div class="col-md-4"><label class="form-label">Unit price (₹) *</label><input name="unit_price" type="number" min="0" step="0.01" class="form-control" required></div>
-<div class="col-md-4"><label class="form-label">Date *</label><input name="transaction_date" type="date" value="{{ today }}" class="form-control" required></div>
-<div class="col-md-6"><label class="form-label">Supplier / Customer name</label><input name="party_name" class="form-control" placeholder="e.g. ABC Suppliers / Rahul"></div>
-<div class="col-md-6"><label class="form-label">Notes</label><input name="notes" class="form-control" placeholder="Optional note"></div>
-<div class="col-12"><button class="btn btn-primary">Save Entry</button> <a class="btn btn-outline-secondary" href="/">Cancel</a></div>
-</form>{% if not products %}<div class="alert alert-warning mt-3 mb-0">Add a product first from the Products page.</div>{% endif %}</div>
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3"
+    data-en="New Purchase / Sale Entry"
+    data-hi="नई खरीद / बिक्री प्रविष्टि">
+    New Purchase / Sale Entry
+</h2>
+
+<div class="card p-4">
+
+<form method="post" class="row g-3">
+
+    <div class="col-md-4">
+        <label class="form-label"
+               data-en="Entry type *"
+               data-hi="प्रविष्टि का प्रकार *">
+            Entry type *
+        </label>
+
+        <select name="transaction_type" class="form-select" required>
+            <option value="PURCHASE"
+                    data-en="Purchase (stock increases)"
+                    data-hi="खरीद (स्टॉक बढ़ेगा)">
+                Purchase (stock increases)
+            </option>
+
+            <option value="SALE"
+                    data-en="Sale (stock decreases)"
+                    data-hi="बिक्री (स्टॉक घटेगा)">
+                Sale (stock decreases)
+            </option>
+        </select>
+    </div>
+
+    <div class="col-md-8">
+        <label class="form-label"
+               data-en="Product *"
+               data-hi="उत्पाद *">
+            Product *
+        </label>
+
+        <select name="product_id" class="form-select" required>
+            <option value=""
+                    data-en="Select product"
+                    data-hi="उत्पाद चुनें">
+                Select product
+            </option>
+
+            {% for p in products %}
+            <option value="{{ p.id }}">
+                {{ p.name }}{% if p.sku %} ({{ p.sku }}){% endif %}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label"
+               data-en="Quantity *"
+               data-hi="मात्रा *">
+            Quantity *
+        </label>
+
+        <input name="quantity" type="number"
+               min="0.01" step="0.01"
+               class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label"
+               data-en="Unit price (₹) *"
+               data-hi="प्रति यूनिट मूल्य (₹) *">
+            Unit price (₹) *
+        </label>
+
+        <input name="unit_price" type="number"
+               min="0" step="0.01"
+               class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label"
+               data-en="Date *"
+               data-hi="दिनांक *">
+            Date *
+        </label>
+
+        <input name="transaction_date" type="date"
+               value="{{ today }}"
+               class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label"
+               data-en="Supplier / Customer name"
+               data-hi="आपूर्तिकर्ता / ग्राहक का नाम">
+            Supplier / Customer name
+        </label>
+
+        <input name="party_name" class="form-control"
+               data-en-placeholder="e.g. ABC Suppliers / Rahul"
+               data-hi-placeholder="जैसे ABC सप्लायर्स / राहुल"
+               placeholder="e.g. ABC Suppliers / Rahul">
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label"
+               data-en="Notes"
+               data-hi="टिप्पणी">
+            Notes
+        </label>
+
+        <input name="notes" class="form-control"
+               data-en-placeholder="Optional note"
+               data-hi-placeholder="वैकल्पिक टिप्पणी"
+               placeholder="Optional note">
+    </div>
+
+    <div class="col-12">
+
+        <button class="btn btn-primary"
+                data-en="Save Entry"
+                data-hi="प्रविष्टि सहेजें">
+            Save Entry
+        </button>
+
+        <a class="btn btn-outline-secondary" href="/"
+           data-en="Cancel"
+           data-hi="रद्द करें">
+            Cancel
+        </a>
+
+    </div>
+
+</form>
+
+{% if not products %}
+<div class="alert alert-warning mt-3 mb-0"
+     data-en="Add a product first from the Products page."
+     data-hi="पहले उत्पाद पेज से एक उत्पाद जोड़ें।">
+    Add a product first from the Products page.
+</div>
+{% endif %}
+
+</div>
+
 {% endblock %}
